@@ -1,0 +1,147 @@
+---
+const phases = [
+  {
+    label: "Fase 1",
+    title: "MVP",
+    sub: "3 meses",
+    items: ["App", "Gestión del viaje", "Sincronización con GoPro/cámaras de acción", "Álbum compartido", "Vídeo resumen automático", "Descarga QR"],
+  },
+  {
+    label: "Fase 2",
+    title: "Versión 2",
+    sub: "Memoria contextual del viaje",
+    items: ["Timeline GPS", "Edición avanzada con IA", "Información de las calas", "Estadísticas del viaje", "Mapa interactivo"],
+  },
+  {
+    label: "Fase 3",
+    title: "Versión 3",
+    sub: "Experiencia inteligente",
+    items: ["Identificación de flora y fauna", "Álbumes personalizados", "Reconocimiento facial con consentimiento", "Recomendaciones inteligentes", "IA conversacional"],
+  },
+  {
+    label: "Fase 4",
+    title: "Versión 4",
+    sub: "Plataforma B2B",
+    items: ["Marca blanca", "API pública", "Integraciones con motores de reserva", "Marketplace", "Panel multibarco"],
+  },
+];
+---
+<section id="roadmap" class="section roadmap">
+  <div class="container">
+    <span class="eyebrow">Roadmap</span>
+    <h2 class="h2">De los recuerdos con IA al <span class="grad-text">sistema operativo</span> de las experiencias náuticas.</h2>
+
+    <div class="cols">
+      {phases.map((p, i) => (
+        <article class="phase glass">
+          <div class="phase-head">
+            <span class="phase-label">{p.label}</span>
+            <span class="dot" aria-hidden="true"></span>
+          </div>
+          <h3>{p.title}</h3>
+          <p class="phase-sub">{p.sub}</p>
+          <ul>
+            {p.items.map((item) => (
+              <li>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h12M13 7l5 5-5 5" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                {item}
+              </li>
+            ))}
+          </ul>
+          <span class="progress" style={`--w: ${25 * (i + 1)}%`} aria-hidden="true"></span>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .roadmap {
+    background: radial-gradient(800px 400px at 50% 100%, rgba(45, 212, 191, 0.06), transparent 70%);
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-top: 56px;
+  }
+  .phase {
+    position: relative;
+    padding: 28px 24px 34px;
+    overflow: hidden;
+    transition: transform .25s ease, border-color .25s ease;
+  }
+  .phase:hover {
+    transform: translateY(-4px);
+    border-color: rgba(45, 212, 191, 0.5);
+  }
+  .phase-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .phase-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--turquoise);
+    background: rgba(34, 211, 238, 0.1);
+    border: 1px solid rgba(34, 211, 238, 0.28);
+    border-radius: 999px;
+    padding: 4px 12px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--grad);
+    box-shadow: 0 0 12px rgba(45, 212, 191, 0.7);
+  }
+  .phase h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .phase-sub {
+    font-size: 13.5px;
+    color: var(--aqua);
+    font-weight: 500;
+    margin-bottom: 18px;
+  }
+  .phase ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .phase li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .phase li svg { flex-shrink: 0; margin-top: 4px; }
+  .progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: var(--w);
+    background: var(--grad);
+    border-radius: 0 3px 3px 0;
+    opacity: 0.85;
+  }
+  @media (max-width: 1000px) {
+    .cols { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .cols { grid-template-columns: 1fr; gap: 18px; }
+  }
+</style>

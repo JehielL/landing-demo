@@ -1,0 +1,333 @@
+---
+// Hero.astro — full-viewport cinematic hero
+const badges = [
+  "Vídeos resumen con IA",
+  "Álbumes compartidos",
+  "Descargas QR",
+  "Timeline de ruta",
+  "Smart Charter Experience",
+];
+---
+<section id="top" class="hero">
+  <!-- Ambient gradient orbs -->
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+  <div class="orb orb-c" aria-hidden="true"></div>
+
+  <!-- Subtle wave lines -->
+  <svg class="waves" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,180 C240,120 480,240 720,180 C960,120 1200,240 1440,180" fill="none" stroke="rgba(45,212,191,0.18)" stroke-width="1.5"/>
+    <path d="M0,220 C240,160 480,280 720,220 C960,160 1200,280 1440,220" fill="none" stroke="rgba(34,211,238,0.12)" stroke-width="1.5"/>
+    <path d="M0,260 C240,200 480,320 720,260 C960,200 1200,320 1440,260" fill="none" stroke="rgba(45,212,191,0.08)" stroke-width="1.5"/>
+  </svg>
+
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">La plataforma Smart Charter Experience</span>
+      <h1 class="hero-title">
+        La experiencia social e inteligente para <span class="grad-text">vivir un día en barco</span>.
+      </h1>
+      <p class="hero-sub">
+        Una plataforma inteligente para empresas de charter que captura los momentos
+        de los invitados, crea vídeos resumen automáticos, genera álbumes compartidos
+        y transforma cada viaje en contenido, datos e ingresos.
+      </p>
+      <div class="hero-ctas">
+        <a href="#solution" class="btn-primary">Descubre la plataforma</a>
+        <a href="#roadmap" class="btn-ghost">Ver roadmap</a>
+      </div>
+      <ul class="hero-badges" aria-label="Funciones clave">
+        {badges.map((b) => (
+          <li>
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <circle cx="6" cy="6" r="3" fill="var(--aqua)"/>
+            </svg>
+            {b}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- CSS phone mockup -->
+    <div class="hero-visual" aria-hidden="true">
+      <div class="phone glass">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="app-header">
+            <span class="app-title">Sea<span class="grad-text">Story</span></span>
+            <span class="app-chip">Viaje #42</span>
+          </div>
+
+          <!-- Route line with stops -->
+          <div class="route-card">
+            <span class="route-label">Timeline de la ruta</span>
+            <svg viewBox="0 0 220 90" class="route-svg">
+              <path d="M14,70 C55,20 95,80 135,38 C160,12 190,30 206,20"
+                    fill="none" stroke="var(--aqua)" stroke-width="2"
+                    stroke-dasharray="4 5" stroke-linecap="round"/>
+              <circle cx="14" cy="70" r="5" fill="var(--turquoise)"/>
+              <circle cx="90" cy="56" r="4" fill="var(--aqua)"/>
+              <circle cx="135" cy="38" r="4" fill="var(--aqua)"/>
+              <circle cx="206" cy="20" r="5" fill="var(--turquoise)"/>
+              <text x="14" y="86" class="route-text" text-anchor="middle">Puerto</text>
+              <text x="90" y="44" class="route-text" text-anchor="middle">Cala</text>
+              <text x="135" y="26" class="route-text" text-anchor="middle">Snorkel</text>
+              <text x="200" y="10" class="route-text" text-anchor="middle">BBQ</text>
+            </svg>
+          </div>
+
+          <!-- Album grid of gradient tiles -->
+          <div class="album-card">
+            <span class="route-label">Álbum compartido · 128 momentos</span>
+            <div class="album-grid">
+              <span class="tile t1"></span>
+              <span class="tile t2"></span>
+              <span class="tile t3"></span>
+              <span class="tile t4"></span>
+              <span class="tile t5"></span>
+              <span class="tile t6"></span>
+            </div>
+          </div>
+
+          <!-- Recap ready card -->
+          <div class="recap-card">
+            <span class="recap-play">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M4.5 3l6 4-6 4V3z" fill="#04222B"/>
+              </svg>
+            </span>
+            <span class="recap-text">
+              <strong>Tu resumen ya está listo</strong>
+              <small>Vídeo IA · 1:24 · Toca para verlo</small>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="phone-glow"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 140px 0 80px;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 70% 0%, rgba(15,36,64,0.9), transparent 60%),
+      var(--navy-950);
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    pointer-events: none;
+  }
+  .orb-a {
+    width: 480px; height: 480px;
+    top: -140px; right: -120px;
+    background: radial-gradient(circle, rgba(45,212,191,0.22), transparent 70%);
+    animation: drift 14s ease-in-out infinite alternate;
+  }
+  .orb-b {
+    width: 380px; height: 380px;
+    bottom: -100px; left: -140px;
+    background: radial-gradient(circle, rgba(34,211,238,0.16), transparent 70%);
+    animation: drift 18s ease-in-out infinite alternate-reverse;
+  }
+  .orb-c {
+    width: 260px; height: 260px;
+    top: 40%; left: 42%;
+    background: radial-gradient(circle, rgba(45,212,191,0.1), transparent 70%);
+    animation: drift 20s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(40px, 30px) scale(1.08); }
+  }
+  .waves {
+    position: absolute;
+    inset: auto 0 0 0;
+    width: 100%;
+    height: 320px;
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 48px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-title {
+    font-size: clamp(34px, 5vw, 56px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 22px;
+  }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 18px;
+    max-width: 560px;
+    margin-bottom: 32px;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    list-style: none;
+  }
+  .hero-badges li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    padding: 6px 12px;
+    border: 1px solid rgba(45,212,191,0.18);
+    border-radius: 999px;
+    background: rgba(255,255,255,0.03);
+    white-space: nowrap;
+  }
+
+  /* Phone mockup */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+  .phone {
+    position: relative;
+    width: 280px;
+    border-radius: 36px;
+    padding: 12px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(45,212,191,0.3);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    transform: rotate(3deg);
+    z-index: 2;
+  }
+  .phone-notch {
+    position: absolute;
+    top: 20px; left: 50%;
+    transform: translateX(-50%);
+    width: 90px; height: 8px;
+    border-radius: 999px;
+    background: rgba(234,246,255,0.12);
+    z-index: 3;
+  }
+  .phone-screen {
+    border-radius: 26px;
+    background: linear-gradient(180deg, var(--navy-900), var(--navy-950));
+    padding: 40px 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden;
+  }
+  .app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .app-title {
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .app-chip {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--aqua);
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(45,212,191,0.3);
+  }
+  .route-card, .album-card {
+    background: rgba(255,255,255,0.045);
+    border: 1px solid rgba(45,212,191,0.15);
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+  .route-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .route-svg { width: 100%; height: auto; display: block; }
+  .route-text {
+    font-size: 8px;
+    fill: var(--muted);
+    font-family: 'Inter', sans-serif;
+  }
+  .album-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .tile {
+    display: block;
+    aspect-ratio: 1;
+    border-radius: 8px;
+  }
+  .t1 { background: linear-gradient(135deg, #2DD4BF, #0F2440); }
+  .t2 { background: linear-gradient(135deg, #22D3EE, #164e63); }
+  .t3 { background: linear-gradient(135deg, #0F2440, #2DD4BF); }
+  .t4 { background: linear-gradient(135deg, #155e75, #22D3EE); }
+  .t5 { background: linear-gradient(135deg, #2DD4BF, #22D3EE); }
+  .t6 { background: linear-gradient(135deg, #0A1A2F, #22D3EE); }
+  .recap-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(45,212,191,0.12);
+    border: 1px solid rgba(45,212,191,0.35);
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+  .recap-play {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px; height: 30px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--grad);
+    box-shadow: 0 4px 14px rgba(45,212,191,0.4);
+  }
+  .recap-text { display: flex; flex-direction: column; line-height: 1.35; }
+  .recap-text strong { font-size: 12px; color: var(--text); }
+  .recap-text small { font-size: 10px; color: var(--muted); }
+  .phone-glow {
+    position: absolute;
+    inset: 20% 10%;
+    background: radial-gradient(circle, rgba(45,212,191,0.25), transparent 70%);
+    filter: blur(50px);
+    z-index: 1;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 56px; }
+    .hero-visual { order: 2; }
+  }
+  @media (max-width: 720px) {
+    .hero { padding: 120px 0 64px; }
+    .phone { width: 250px; transform: rotate(0deg); }
+  }
+</style>

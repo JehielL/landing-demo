@@ -1,0 +1,140 @@
+---
+// Comparison.astro — SeaStory vs traditional charter vs shared album tools
+const rows = [
+  { label: "Experiencia en barco", traditional: true,  albums: false, seastory: true },
+  { label: "Multimedia",           traditional: false, albums: true,  seastory: true },
+  { label: "IA",                   traditional: false, albums: false, seastory: true },
+  { label: "Gestión del viaje",    traditional: false, albums: false, seastory: true },
+  { label: "Marca blanca",         traditional: false, albums: false, seastory: true },
+];
+---
+<section id="comparison" class="section comparison">
+  <div class="container">
+    <span class="eyebrow">Por qué SeaStory</span>
+    <h2 class="h2">Más que una galería. Más que un barco. <span class="grad-text">Una experiencia smart charter completa.</span></h2>
+
+    <div class="cmp-wrap glass" role="region" aria-label="Tabla comparativa de funcionalidades" tabindex="0">
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th class="cmp-feature-head" scope="col"><span class="sr-only">Funcionalidad</span></th>
+            <th scope="col">Charter tradicional</th>
+            <th scope="col">Álbumes compartidos (Drive/Dropbox)</th>
+            <th scope="col" class="cmp-hero">
+              <span class="cmp-hero-badge grad-text">SeaStory</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr>
+              <th scope="row" class="cmp-feature">{row.label}</th>
+              {[row.traditional, row.albums].map((v) => (
+                <td>
+                  {v ? (
+                    <svg class="mark" width="20" height="20" viewBox="0 0 20 20" fill="none" role="img" aria-label="Sí">
+                      <path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  ) : (
+                    <svg class="mark" width="18" height="18" viewBox="0 0 20 20" fill="none" role="img" aria-label="No">
+                      <path d="M5.5 5.5l9 9M14.5 5.5l-9 9" stroke="#8FB3C9" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  )}
+                </td>
+              ))}
+              <td class="cmp-hero">
+                <svg class="mark mark--glow" width="22" height="22" viewBox="0 0 20 20" fill="none" role="img" aria-label="Sí">
+                  <circle cx="10" cy="10" r="9" fill="rgba(45,212,191,0.12)" stroke="#2DD4BF" stroke-width="1.3"/>
+                  <path d="M5.5 10.4l2.8 2.8 6.2-6.6" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+  .comparison {
+    background:
+      radial-gradient(700px 420px at 50% 0%, rgba(34,211,238,0.06), transparent 70%),
+      var(--navy-900);
+  }
+  .cmp-wrap {
+    margin-top: 48px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .cmp-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .cmp-table th,
+  .cmp-table td {
+    padding: 18px 20px;
+    text-align: center;
+    font-size: 15px;
+    border-bottom: 1px solid rgba(143,179,201,0.12);
+  }
+  .cmp-table tbody tr:last-child th,
+  .cmp-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  .cmp-table thead th {
+    font-family: 'Sora', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+    padding-top: 22px;
+  }
+  .cmp-feature {
+    text-align: left;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .cmp-feature-head { text-align: left; }
+  .mark { vertical-align: middle; }
+  .mark--glow { filter: drop-shadow(0 0 8px rgba(45,212,191,0.55)); }
+
+  /* Highlighted SeaStory column */
+  .cmp-table .cmp-hero {
+    background: rgba(45,212,191,0.07);
+    border-left: 1px solid rgba(45,212,191,0.55);
+    border-right: 1px solid rgba(45,212,191,0.55);
+    box-shadow: inset 0 0 24px rgba(45,212,191,0.08);
+  }
+  .cmp-table thead .cmp-hero {
+    border-top: 1px solid rgba(45,212,191,0.55);
+    border-radius: 14px 14px 0 0;
+  }
+  .cmp-table tbody tr:last-child .cmp-hero {
+    border-bottom: 1px solid rgba(45,212,191,0.55);
+    border-radius: 0 0 14px 14px;
+  }
+  .cmp-hero-badge {
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  @media (max-width: 720px) {
+    .cmp-table th,
+    .cmp-table td { padding: 14px 12px; font-size: 14px; }
+    .cmp-wrap { padding: 6px 8px; border-radius: 16px; }
+  }
+</style>

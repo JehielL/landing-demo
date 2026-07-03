@@ -1,0 +1,145 @@
+---
+// Solution.astro — the digital experience layer, six feature cards
+const features = [
+  {
+    title: "Antes del viaje",
+    desc: "Invitaciones, check-in, meteorología, recomendaciones de ropa, menús, restricciones alimentarias, playlist colaborativa, notificaciones.",
+    icon: "calendar",
+  },
+  {
+    title: "Durante el viaje",
+    desc: "Cámaras tipo GoPro capturan el snorkel, el baño, el paddle, la barbacoa, la música y los momentos a bordo.",
+    icon: "camera",
+  },
+  {
+    title: "Edición con IA",
+    desc: "Vídeo resumen automático, reel vertical, stories, álbum de fotos, vídeo largo, momentos destacados.",
+    icon: "sparkle",
+  },
+  {
+    title: "Timeline de la ruta",
+    desc: "Puerto, paradas en calas, snorkel, barbacoa, paddle y ruta de vuelta con el contenido asociado a cada momento.",
+    icon: "route",
+  },
+  {
+    title: "Después del viaje",
+    desc: "Álbum privado, vídeo resumen, descarga QR, timeline, estadísticas, enlaces para compartir.",
+    icon: "album",
+  },
+  {
+    title: "Valor para el operador",
+    desc: "Diferenciación, mayor ticket medio, fidelización, automatización, datos y marketing generado por los propios clientes.",
+    icon: "chart",
+  },
+];
+---
+<section id="solution" class="section solution">
+  <div class="container">
+    <span class="eyebrow">La solución</span>
+    <h2 class="h2">SeaStory añade una <span class="grad-text">capa de experiencia digital</span> a cada salida en barco.</h2>
+    <p class="lead">
+      SeaStory combina cámaras de acción, acceso móvil, edición con IA, datos GPS de la ruta,
+      galerías compartidas y herramientas para el operador para crear una experiencia completa
+      antes, durante y después del viaje.
+    </p>
+
+    <div class="grid">
+      {features.map((f) => (
+        <article class="glass card">
+          <span class="icon-ring" aria-hidden="true">
+            {f.icon === "calendar" && (
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#2DD4BF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4.5" width="16" height="14" rx="2.5"/>
+                <path d="M3 9h16M7.5 2.5v4M14.5 2.5v4"/>
+                <circle cx="8" cy="13" r="1" fill="#2DD4BF" stroke="none"/>
+                <circle cx="12" cy="13" r="1" fill="#2DD4BF" stroke="none"/>
+              </svg>
+            )}
+            {f.icon === "camera" && (
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#2DD4BF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2.5" y="6" width="17" height="12" rx="2.5"/>
+                <path d="M7.5 6l1.5-2.5h4L14.5 6"/>
+                <circle cx="11" cy="12" r="3.2"/>
+              </svg>
+            )}
+            {f.icon === "sparkle" && (
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#2DD4BF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 3l1.8 4.9L18 9.5l-5.2 1.6L11 16l-1.8-4.9L4 9.5l5.2-1.6L11 3z"/>
+                <path d="M17.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z"/>
+              </svg>
+            )}
+            {f.icon === "route" && (
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#2DD4BF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 17c0-4 12-2 12-7" stroke-dasharray="3 3"/>
+                <circle cx="5" cy="17" r="2.2"/>
+                <circle cx="17" cy="6" r="2.2"/>
+              </svg>
+            )}
+            {f.icon === "album" && (
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#2DD4BF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3.5" y="3.5" width="15" height="15" rx="2.5"/>
+                <circle cx="8.2" cy="8.2" r="1.6"/>
+                <path d="M3.5 15l4.5-4 4 3.5 3-2.5 3.5 3"/>
+              </svg>
+            )}
+            {f.icon === "chart" && (
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#2DD4BF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3.5 3.5v15h15"/>
+                <path d="M7 14v-3M11 14V8M15 14V5.5"/>
+              </svg>
+            )}
+          </span>
+          <h3>{f.title}</h3>
+          <p>{f.desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .solution { background: var(--navy-950); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 48px;
+  }
+  .card {
+    padding: 30px 26px;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(45,212,191,0.5);
+    box-shadow: 0 16px 40px rgba(6,17,32,0.6);
+  }
+  .icon-ring {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgba(45,212,191,0.1);
+    border: 1px solid rgba(45,212,191,0.3);
+    margin-bottom: 18px;
+  }
+  .card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .card p {
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+  @media (max-width: 980px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: 1fr; }
+    .card { padding: 26px 22px; }
+  }
+</style>

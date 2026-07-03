@@ -1,0 +1,74 @@
+---
+// Nav.astro — fixed glass top navigation
+---
+<header class="nav-wrap">
+  <nav class="nav glass container" aria-label="Navegación principal">
+    <a href="#top" class="wordmark">Sea<span class="grad-text">Story</span></a>
+    <ul class="nav-links">
+      <li><a href="#solution">Plataforma</a></li>
+      <li><a href="#how">Cómo funciona</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#business">Precios</a></li>
+    </ul>
+    <a href="#solution" class="btn-primary nav-cta">Descubre la plataforma</a>
+  </nav>
+</header>
+
+<style>
+  .nav-wrap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 14px 16px 0;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 12px 22px;
+    border-radius: 16px;
+    background: rgba(6, 17, 32, 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  .wordmark {
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    text-decoration: none;
+    margin-right: auto;
+    white-space: nowrap;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color .2s ease;
+  }
+  .nav-links a:hover { color: var(--aqua); }
+  .nav-cta {
+    padding: 10px 20px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  @media (max-width: 860px) {
+    .nav-links { gap: 18px; }
+    .nav { gap: 18px; }
+  }
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+    .nav { justify-content: space-between; }
+    .wordmark { margin-right: 0; }
+  }
+</style>

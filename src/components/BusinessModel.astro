@@ -1,0 +1,126 @@
+---
+// BusinessModel.astro — Revenue streams / SaaS business model section
+---
+<section id="business" class="section business">
+  <div class="container">
+    <span class="eyebrow">Modelo de negocio</span>
+    <h2 class="h2">Un modelo SaaS escalable para <span class="grad-text">operadores de charter</span>.</h2>
+    <p class="lead">Ingresos recurrentes como base y ventas premium adicionales — un modelo diseñado para crecer con cada barco, cada salida y cada invitado.</p>
+
+    <div class="bm-grid">
+      <!-- Monthly license -->
+      <article class="glass bm-card bm-card--stat">
+        <div class="bm-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="16" rx="3"/>
+            <path d="M3 10h18M8 3v4M16 3v4"/>
+          </svg>
+        </div>
+        <h3 class="bm-title">Licencia mensual por barco</h3>
+        <p class="bm-stat"><span class="grad-text">100–300&nbsp;€</span><span class="bm-stat-unit">/ mes</span></p>
+        <p class="bm-desc">Plataforma, IA, almacenamiento, actualizaciones.</p>
+      </article>
+
+      <!-- Pay per event -->
+      <article class="glass bm-card bm-card--stat">
+        <div class="bm-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 3"/>
+          </svg>
+        </div>
+        <h3 class="bm-title">Pago por evento</h3>
+        <p class="bm-stat"><span class="grad-text">150–500&nbsp;€</span><span class="bm-stat-unit">/ salida</span></p>
+        <p class="bm-desc">Ideal para eventos corporativos.</p>
+      </article>
+
+      <!-- White label -->
+      <article class="glass bm-card">
+        <div class="bm-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+            <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>
+          </svg>
+        </div>
+        <h3 class="bm-title">Marca blanca</h3>
+        <p class="bm-desc">El operador usa la plataforma bajo su propia marca.</p>
+      </article>
+
+      <!-- Premium content -->
+      <article class="glass bm-card">
+        <div class="bm-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6z"/>
+            <path d="M18 11l4-2.5v7L18 13M7 3.5h10"/>
+          </svg>
+        </div>
+        <h3 class="bm-title">Venta de contenido premium</h3>
+        <p class="bm-desc">Vídeo cinematográfico, álbum impreso, dron, ediciones especiales.</p>
+      </article>
+
+      <!-- Marketplace -->
+      <article class="glass bm-card bm-card--wide">
+        <div class="bm-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 8l1.2-4h13.6L20 8"/>
+            <path d="M4 8h16v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19V8z"/>
+            <path d="M9 12a3 3 0 0 0 6 0"/>
+          </svg>
+        </div>
+        <h3 class="bm-title">Comisión de marketplace</h3>
+        <p class="bm-desc">Fotógrafos, motos de agua, catering, excursiones, actividades guiadas.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .business {
+    background:
+      radial-gradient(700px 400px at 85% 10%, rgba(34,211,238,0.07), transparent 70%),
+      var(--navy-900);
+  }
+  .bm-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-top: 48px;
+  }
+  .bm-card {
+    padding: 32px 30px;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .bm-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(45,212,191,0.5);
+    box-shadow: 0 16px 40px rgba(6,17,32,0.6);
+  }
+  .bm-card--wide { grid-column: 1 / -1; }
+  .bm-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    display: grid; place-items: center;
+    background: rgba(45,212,191,0.1);
+    border: 1px solid rgba(45,212,191,0.28);
+    margin-bottom: 18px;
+  }
+  .bm-title {
+    font-size: 19px; font-weight: 700; margin-bottom: 10px;
+  }
+  .bm-stat {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(34px, 4.5vw, 48px);
+    font-weight: 800;
+    line-height: 1.05;
+    margin: 6px 0 10px;
+    display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  }
+  .bm-stat-unit {
+    font-size: 16px; font-weight: 600; color: var(--muted);
+    font-family: 'Inter', sans-serif;
+  }
+  .bm-desc { color: var(--muted); font-size: 15px; }
+  @media (max-width: 720px) {
+    .bm-grid { grid-template-columns: 1fr; }
+    .bm-card { padding: 26px 22px; }
+  }
+</style>

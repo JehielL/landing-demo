@@ -1,0 +1,70 @@
+---
+---
+<section class="section angel-section">
+  <div class="container">
+    <div class="banner glass">
+      <div class="banner-img" role="img" aria-label="Snorkelista con gafas inteligentes bajo el agua"></div>
+      <div class="banner-content">
+        <span class="eyebrow">Visión de producto</span>
+        <h2 class="banner-title">Cada momento bajo el agua, <span class="grad-text">capturado.</span></h2>
+        <p class="banner-text">
+          Nuestras gafas de snorkel inteligentes graban en 4K, registran la ruta y sincronizan
+          todo con SeaStory automáticamente. Tú solo disfrutas del mar.
+        </p>
+        <div class="banner-chips">
+          <span class="chip">Vídeo 4K</span>
+          <span class="chip">GPS y ruta</span>
+          <span class="chip">Sincronización con la app</span>
+          <span class="chip">Highlights con IA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .angel-section { padding-top: 0; }
+  .banner {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    overflow: hidden;
+    border-radius: 28px;
+    min-height: 380px;
+    position: relative;
+  }
+  .banner-img {
+    background: url('/angel-banner.jpg') center 20% / cover no-repeat;
+    position: relative;
+    min-height: 280px;
+  }
+  .banner-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(6,17,32,0) 55%, var(--navy-950) 100%),
+                linear-gradient(0deg, rgba(6,17,32,0.35), rgba(6,17,32,0));
+  }
+  .banner-content {
+    padding: 48px 48px 48px 24px;
+    display: flex; flex-direction: column; justify-content: center;
+    background:
+      radial-gradient(ellipse at 80% 20%, rgba(45,212,191,0.10), transparent 60%),
+      var(--navy-950);
+  }
+  .banner-title { font-size: clamp(26px, 3.2vw, 38px); font-weight: 700; margin-bottom: 14px; }
+  .banner-text { color: var(--muted); font-size: 17px; max-width: 520px; margin-bottom: 22px; }
+  .banner-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    font-size: 13px; font-weight: 600; color: var(--aqua);
+    padding: 7px 14px; border-radius: 999px;
+    border: 1px solid rgba(45,212,191,0.35);
+    background: rgba(45,212,191,0.08);
+  }
+  @media (max-width: 820px) {
+    .banner { grid-template-columns: 1fr; }
+    .banner-img { min-height: 320px; }
+    .banner-img::after {
+      background: linear-gradient(180deg, rgba(6,17,32,0) 55%, var(--navy-950) 100%);
+    }
+    .banner-content { padding: 8px 28px 36px; }
+  }
+</style>

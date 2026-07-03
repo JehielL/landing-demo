@@ -1,0 +1,82 @@
+---
+interface Props { title?: string }
+const { title = "SeaStory — From waves to memories." } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="SeaStory — The Smart Charter Experience Platform. AI-generated memories for every sea trip." />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --navy-950: #061120;
+    --navy-900: #0A1A2F;
+    --navy-800: #0F2440;
+    --aqua: #2DD4BF;
+    --turquoise: #22D3EE;
+    --text: #EAF6FF;
+    --muted: #8FB3C9;
+    --grad: linear-gradient(135deg, #2DD4BF, #22D3EE);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--navy-950);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 { font-family: 'Sora', sans-serif; line-height: 1.15; }
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 96px 0; position: relative; }
+  .eyebrow {
+    display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--aqua); margin-bottom: 16px;
+  }
+  .h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 700; margin-bottom: 18px; }
+  .lead { color: var(--muted); font-size: 18px; max-width: 720px; }
+  .glass {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(45,212,191,0.22);
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .grad-text {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .btn-primary {
+    display: inline-block; padding: 14px 28px; border-radius: 999px;
+    background: var(--grad); color: #04222B; font-weight: 600; font-size: 16px;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease;
+    box-shadow: 0 8px 30px rgba(45,212,191,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(45,212,191,0.5); }
+  .btn-ghost {
+    display: inline-block; padding: 14px 28px; border-radius: 999px;
+    background: transparent; color: var(--text); font-weight: 600; font-size: 16px;
+    text-decoration: none; border: 1px solid rgba(234,246,255,0.25); cursor: pointer;
+    transition: border-color .2s ease, background .2s ease;
+  }
+  .btn-ghost:hover { border-color: var(--aqua); background: rgba(45,212,191,0.08); }
+  @media (max-width: 720px) {
+    .section { padding: 64px 0; }
+  }
+</style>

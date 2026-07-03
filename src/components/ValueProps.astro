@@ -1,0 +1,114 @@
+---
+// ValueProps.astro — Value for guests, operators and event organizers
+const columns = [
+  {
+    title: "Para las empresas de charter",
+    items: [
+      "Diferenciación",
+      "Mayor ticket medio",
+      "Fidelización",
+      "Automatización",
+      "Menor carga operativa",
+      "Marketing orgánico generado por los clientes",
+    ],
+  },
+  {
+    title: "Para los invitados",
+    items: [
+      "Experiencia digital",
+      "Recuerdos profesionales",
+      "Información organizada del viaje",
+      "Contenido listo para compartir",
+      "Álbumes personalizados",
+      "Conocer mejor los lugares visitados",
+    ],
+  },
+  {
+    title: "Para empresas y team buildings",
+    items: [
+      "Recap post-evento",
+      "Material de comunicación interna",
+      "Contenido de employer branding",
+      "Datos de satisfacción",
+      "Experiencias corporativas más memorables",
+    ],
+  },
+];
+---
+<section id="value" class="section value">
+  <div class="container">
+    <span class="eyebrow">Propuesta de valor</span>
+    <h2 class="h2">SeaStory crea valor para <span class="grad-text">invitados, operadores y organizadores de eventos</span>.</h2>
+
+    <div class="vp-grid">
+      {columns.map((col) => (
+        <div class="glass vp-col">
+          <h3 class="vp-title">{col.title}</h3>
+          <ul class="vp-list">
+            {col.items.map((item) => (
+              <li>
+                <svg class="vp-check" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <circle cx="10" cy="10" r="9" stroke="#2DD4BF" stroke-opacity="0.35" stroke-width="1.5"/>
+                  <path d="M6 10.2l2.6 2.6L14 7.4" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .value {
+    background:
+      radial-gradient(650px 380px at 10% 90%, rgba(45,212,191,0.06), transparent 70%),
+      var(--navy-950);
+  }
+  .vp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 48px;
+    align-items: start;
+  }
+  .vp-col {
+    padding: 32px 28px;
+    transition: transform .25s ease, border-color .25s ease;
+  }
+  .vp-col:hover {
+    transform: translateY(-4px);
+    border-color: rgba(45,212,191,0.5);
+  }
+  .vp-title {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(45,212,191,0.18);
+  }
+  .vp-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .vp-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .vp-check { flex-shrink: 0; margin-top: 3px; }
+  @media (max-width: 960px) {
+    .vp-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 720px) {
+    .vp-grid { grid-template-columns: 1fr; }
+    .vp-col { padding: 26px 22px; }
+  }
+</style>

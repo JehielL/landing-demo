@@ -1,0 +1,176 @@
+---
+const s = 'stroke="#2DD4BF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+
+const features = [
+  {
+    title: "IA sobre el snorkel",
+    text: "A partir del vídeo, la ubicación, la hora y datos marinos, SeaStory identifica peces, flora marina, posidonia, zonas de coral y especies protegidas para crear un resumen educativo.",
+    icon: `<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-4 6-5 9-5s6 1 9 5c-3 4-6 5-9 5s-6-1-9-5z" ${s}/><circle cx="15" cy="12" r="1.2" fill="#2DD4BF" stroke="none"/><path d="M3 12l3-2.5M3 12l3 2.5" ${s}/></svg>`,
+  },
+  {
+    title: "Mapa interactivo",
+    text: "Una visualización completa de la ruta del viaje con las paradas, fotos, vídeos, condiciones meteorológicas y el tiempo pasado en cada lugar.",
+    icon: `<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z" ${s}/><path d="M9 4v14M15 6v14" ${s} stroke-dasharray="1.5 3"/></svg>`,
+  },
+  {
+    title: "Rutas inteligentes",
+    text: "La IA sugiere rutas según el oleaje, el viento, la temperatura, las corrientes, la afluencia y las preferencias de los invitados.",
+    icon: `<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" ${s}/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2z" ${s}/></svg>`,
+  },
+  {
+    title: "Gestión del viaje",
+    text: "Los invitados pueden pedir bebidas, comida o equipo de paddle, recibir notificaciones y comunicarse con la tripulación.",
+    icon: `<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" ${s}/><circle cx="19" cy="18" r="2.4" ${s}/></svg>`,
+  },
+  {
+    title: "Localización de equipamiento",
+    text: "Localización ligera por Bluetooth para gafas de snorkel, bolsas estancas, neveras y material deportivo.",
+    icon: `<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18l5-4.5L8 8m9 8.5L8 8m0 8.5l9-8.5-5-4.5" ${s}/></svg>`,
+  },
+  {
+    title: "Álbumes personalizados",
+    text: "Con consentimiento, el reconocimiento facial o la selección manual crean un álbum personalizado para cada invitado.",
+    icon: `<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2.5" ${s}/><circle cx="9" cy="11" r="2.2" ${s}/><path d="M3 18l5-4 4 3 4-4 5 5" ${s}/></svg>`,
+  },
+];
+
+const featured = {
+  title: "After Movie personalizado",
+  text: "La IA genera un vídeo distinto para cada participante con las escenas en las que aparece, creando recuerdos personalizados pensados para compartirse.",
+  icon: `<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="14" height="14" rx="2.5" ${s}/><path d="M16.5 10l5-3v10l-5-3" ${s}/><path d="M7.5 10.5l4 1.5-4 1.5v-3z" ${s}/></svg>`,
+};
+---
+<section class="section premium">
+  <div class="container">
+    <span class="eyebrow">Funciones premium</span>
+    <h2 class="h2">Funciones premium para la <span class="grad-text">próxima generación</span> de experiencias charter.</h2>
+    <p class="lead">Más allá del resumen: inteligencia, contexto y personalización en cada viaje.</p>
+
+    <div class="grid">
+      {features.map((f) => (
+        <article class="card glass">
+          <div class="icon-wrap" set:html={f.icon} />
+          <h3>{f.title}</h3>
+          <p>{f.text}</p>
+        </article>
+      ))}
+
+      <article class="card glass featured">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="featured-inner">
+          <div class="icon-wrap big" set:html={featured.icon} />
+          <div>
+            <span class="badge">Función estrella</span>
+            <h3>{featured.title}</h3>
+            <p>{featured.text}</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .premium {
+    background:
+      radial-gradient(700px 400px at 15% 20%, rgba(34, 211, 238, 0.06), transparent 70%),
+      radial-gradient(600px 400px at 90% 85%, rgba(45, 212, 191, 0.06), transparent 70%);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+  .card {
+    padding: 30px 28px;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(45, 212, 191, 0.5);
+    box-shadow: 0 16px 40px rgba(6, 17, 32, 0.6);
+  }
+  .icon-wrap {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(45, 212, 191, 0.1);
+    border: 1px solid rgba(45, 212, 191, 0.3);
+    margin-bottom: 20px;
+  }
+  .card h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+  .card p {
+    font-size: 14.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  /* Featured wide card */
+  .featured {
+    grid-column: 1 / -1;
+    position: relative;
+    overflow: hidden;
+    border-color: rgba(45, 212, 191, 0.45);
+    background: linear-gradient(135deg, rgba(45, 212, 191, 0.09), rgba(34, 211, 238, 0.04));
+    padding: 38px 40px;
+  }
+  .glow {
+    position: absolute;
+    top: -120px;
+    right: -80px;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.18), transparent 65%);
+    pointer-events: none;
+  }
+  .featured-inner {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+  }
+  .icon-wrap.big {
+    width: 66px;
+    height: 66px;
+    border-radius: 18px;
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--turquoise);
+    background: rgba(34, 211, 238, 0.1);
+    border: 1px solid rgba(34, 211, 238, 0.3);
+    border-radius: 999px;
+    padding: 4px 12px;
+    margin-bottom: 12px;
+  }
+  .featured h3 { font-size: 22px; }
+  .featured p {
+    font-size: 16px;
+    color: var(--text);
+    opacity: 0.85;
+    max-width: 760px;
+  }
+  @media (max-width: 1000px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: 1fr; gap: 18px; }
+    .featured { padding: 28px 24px; }
+    .featured-inner { flex-direction: column; gap: 18px; }
+  }
+</style>

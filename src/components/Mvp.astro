@@ -1,0 +1,89 @@
+---
+const features = [
+  "App móvil o web",
+  "Gestión del viaje",
+  "Subida de vídeo automática o semiautomática",
+  "Álbum compartido",
+  "Vídeo resumen desde la app",
+  "Descarga QR",
+  "Panel básico del operador",
+];
+---
+<section class="section mvp">
+  <div class="container">
+    <span class="eyebrow">El MVP</span>
+    <h2 class="h2">MVP: la primera versión que <span class="grad-text">demuestra el valor esencial.</span></h2>
+
+    <div class="chips" role="list">
+      {features.map((f) => (
+        <div class="chip glass" role="listitem">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" stroke="#2DD4BF" stroke-width="1.6" opacity="0.5" />
+            <path d="M8 12.5l2.6 2.6L16 9.5" stroke="#2DD4BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>{f}</span>
+        </div>
+      ))}
+    </div>
+
+    <div class="closing glass">
+      <svg class="closing-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2l2.4 6.1L21 9.3l-4.7 4.2 1.3 6.5L12 16.8 6.4 20l1.3-6.5L3 9.3l6.6-1.2L12 2z" stroke="#2DD4BF" stroke-width="1.5" stroke-linejoin="round" />
+      </svg>
+      <p>
+        El MVP valida la promesa principal: los invitados reciben un recuerdo precioso del viaje
+        sin edición manual, y el operador desbloquea una experiencia digital premium.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .mvp {
+    background: radial-gradient(700px 350px at 50% 0%, rgba(45, 212, 191, 0.05), transparent 70%);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 40px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    transition: transform .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .chip:hover {
+    transform: translateY(-2px);
+    border-color: rgba(45, 212, 191, 0.55);
+    background: rgba(45, 212, 191, 0.08);
+  }
+  .chip svg { flex-shrink: 0; }
+  .closing {
+    margin-top: 48px;
+    padding: 32px 36px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    border-left: 3px solid var(--aqua);
+  }
+  .closing-icon { flex-shrink: 0; margin-top: 3px; }
+  .closing p {
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--text);
+    max-width: 820px;
+  }
+  @media (max-width: 720px) {
+    .chips { gap: 10px; }
+    .chip { padding: 10px 16px; font-size: 14px; }
+    .closing { flex-direction: column; padding: 24px; gap: 14px; }
+    .closing p { font-size: 16px; }
+  }
+</style>
